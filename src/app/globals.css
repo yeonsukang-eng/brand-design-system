@@ -42,3 +42,52 @@ body {
   color: var(--foreground);
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
 }
+
+/* ============================================================
+   로딩 인디케이터 (Loading.tsx) — 스펙: docs/loading-indicators.md
+   ============================================================ */
+
+@keyframes li-spin {
+  to { transform: rotate(360deg); }
+}
+.li-spin { animation: li-spin 0.9s linear infinite; }
+
+@keyframes li-eq {
+  0%, 100% { transform: scaleY(0.25); opacity: 0.6; }
+  50%      { transform: scaleY(1);    opacity: 1;   }
+}
+.li-eq { animation: li-eq 1.4s ease-in-out infinite; }
+
+@keyframes li-scan {
+  0%   { top: -16px; }
+  100% { top: 46px; }
+}
+.li-scan { animation: li-scan 2s ease-in-out infinite; }
+
+/* 돋보기 — 8점 타원 궤도 */
+@keyframes li-search {
+  0%    { transform: translate(-4px, -3px); }
+  12.5% { transform: translate(-15px, 0); }
+  25%   { transform: translate(-26px, -3px); }
+  37.5% { transform: translate(-30px, -10px); }
+  50%   { transform: translate(-26px, -17px); }
+  62.5% { transform: translate(-15px, -20px); }
+  75%   { transform: translate(-4px, -17px); }
+  87.5% { transform: translate(0, -10px); }
+  100%  { transform: translate(-4px, -3px); }
+}
+.li-search { animation: li-search 2.4s linear infinite; }
+
+/* 리스트 세로 스크롤 — 이동량(54px)이 반복 패턴 높이(6행×9px)와 같아야 seamless */
+@keyframes li-scroll {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-54px); }
+}
+.li-scroll { animation: li-scroll 2.4s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .li-spin, .li-eq, .li-scan, .li-search, .li-scroll {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
