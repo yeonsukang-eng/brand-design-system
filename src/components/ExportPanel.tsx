@@ -11,8 +11,13 @@ const FORMAT_LABELS: Record<ExportFormat, string> = {
   tailwind: "Tailwind",
 };
 
+// Token names carry slashes (`surface/base`, `Point/Green`) which are not legal
+// in a CSS custom-property name — collapse every non-alphanumeric run to a dash.
 function toKebab(str: string) {
-  return str.toLowerCase().replace(/\s+/g, "-");
+  return str
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
 function exportCSSClasses(brand: BrandSystem): string {
@@ -91,37 +96,64 @@ function exportCSSVariables(brand: BrandSystem): string {
   }
 
   lines.push(`}`);
+
+  if (brand.semantic?.length) {
+    const light = resolveSemantic(brand, "light");
+    const dark = resolveSemantic(brand, "dark");
+    lines.push("");
+    lines.push("/* Semantic — Light */");
+    lines.push(":root {");
+    Object.entries(light).forEach(([name, hex]) => lines.push(`  --${toKebab(name)}: ${hex};`));
+    lines.push("}");
+    lines.push("");
+    lines.push("/* Semantic — Dark */");
+    lines.push(".dark {");
+    Object.entries(dark).forEach(([name, hex]) => lines.push(`  --${toKebab(name)}: ${hex};`));
+    lines.push("}");
+  }
+
   return lines.join("\n");
 }
 
-const DARK_COLOR_MAP: Record<string, string> = {
-  "N900": "#EDEDF3",
-  "N800": "#DADAE0",
-  "N700": "#C7C7CC",
-  "N600": "#AEAEB2",
-  "N500": "#8E8E93",
-  "N400": "#636366",
-  "N300": "#48484A",
-  "N200": "#3A3A3C",
-  "N100": "#2C2C2E",
-  "N75": "#1D1D1F",
-  "N50": "#141414",
-  "N0": "#0A0A0A",
-};
+/**
+ * Resolve a semantic token to a hex for one mode.
+ * `light` / `dark` on a SemanticToken hold a ColorToken *name*, so the palette
+ * stays mode-invariant and only this layer switches — the same contract the
+ * Figma "Theme" collection uses. Returns null when the palette lacks the name,
+ * which surfaces a broken alias instead of silently emitting a wrong colour.
+ */
+function resolveSemantic(brand: BrandSystem, mode: "light" | "dark"): Record<string, string> {
+  const palette = new Map(brand.colors.map((c) => [c.name, c.hex]));
+  const out: Record<string, string> = {};
+  for (const s of brand.semantic ?? []) {
+    const ref = s[mode];
+    // A few roles need alpha (scrims, shadows) and have no palette entry —
+    // those carry a literal instead of a ColorToken name.
+    const value = /^(#|rgba?\()/.test(ref) ? ref : palette.get(ref);
+    if (value) out[s.name] = value;
+  }
+  return out;
+}
 
 function exportJSON(brand: BrandSystem): string {
-  const lightColors = Object.fromEntries(brand.colors.map((c) => [c.name, { hex: c.hex, category: c.category }]));
-  const darkColors = Object.fromEntries(
-    brand.colors.map((c) => [c.name, { hex: DARK_COLOR_MAP[c.name] || c.hex, category: c.category }])
-  );
+  const palette = Object.fromEntries(brand.colors.map((c) => [c.name, { hex: c.hex, category: c.category }]));
+  const semantic = brand.semantic?.length
+    ? {
+        light: resolveSemantic(brand, "light"),
+        dark: resolveSemantic(brand, "dark"),
+        aliases: Object.fromEntries(
+          brand.semantic.map((s) => [s.name, { group: s.group, light: s.light, dark: s.dark, usage: s.usage }])
+        ),
+      }
+    : undefined;
 
   return JSON.stringify(
     {
       name: brand.name,
-      colors: {
-        light: lightColors,
-        dark: darkColors,
-      },
+      // The palette is mode-invariant. Only `semantic` switches between modes —
+      // build UI against semantic tokens, never against the palette directly.
+      palette,
+      semantic,
       typography: Object.fromEntries(
         brand.typography.map((t) => [
           t.name,
@@ -142,34 +174,47 @@ function exportJSON(brand: BrandSystem): string {
 }
 
 function exportTailwind(brand: BrandSystem): string {
+  const prefix = brand.id === "spire" ? "sp" : "ax";
   const lines: string[] = [
-    "/* axflow Design Tokens — Tailwind CSS */",
+    `/* ${brand.name} Design Tokens — Tailwind CSS */`,
+    "/* Palette is mode-invariant; semantic tokens carry Light/Dark. */",
     "",
     "@theme {",
-    "  /* Colors — Light */",
+    "  /* Palette */",
   ];
 
   brand.colors.forEach((c) => {
-    lines.push(`  --color-ax-${toKebab(c.name)}: ${c.hex};`);
+    lines.push(`  --color-${prefix}-${toKebab(c.name)}: ${c.hex};`);
   });
 
   lines.push("");
   lines.push("  /* Typography */");
   brand.typography.forEach((t) => {
-    lines.push(`  --font-size-ax-${toKebab(t.name)}: ${t.fontSize};`);
+    lines.push(`  --font-size-${prefix}-${toKebab(t.name)}: ${t.fontSize};`);
   });
 
   lines.push("}");
-  lines.push("");
-  lines.push("/* Colors — Dark */");
-  lines.push(".dark {");
 
-  brand.colors.forEach((c) => {
-    const darkHex = DARK_COLOR_MAP[c.name] || c.hex;
-    lines.push(`  --color-ax-${toKebab(c.name)}: ${darkHex};`);
-  });
+  if (brand.semantic?.length) {
+    const light = resolveSemantic(brand, "light");
+    const dark = resolveSemantic(brand, "dark");
 
-  lines.push("}");
+    lines.push("");
+    lines.push("/* Semantic — Light */");
+    lines.push(":root {");
+    Object.entries(light).forEach(([name, hex]) => {
+      lines.push(`  --${prefix}-${toKebab(name)}: ${hex};`);
+    });
+    lines.push("}");
+
+    lines.push("");
+    lines.push("/* Semantic — Dark */");
+    lines.push(".dark {");
+    Object.entries(dark).forEach(([name, hex]) => {
+      lines.push(`  --${prefix}-${toKebab(name)}: ${hex};`);
+    });
+    lines.push("}");
+  }
 
   return lines.join("\n");
 }

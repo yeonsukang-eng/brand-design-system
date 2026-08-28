@@ -41,6 +41,20 @@ export interface ElevationToken {
   borderRadius?: string;
 }
 
+/**
+ * Semantic token — the Light/Dark layer that sits on top of the raw palette.
+ * `light` / `dark` hold the *name* of a ColorToken (not a hex), mirroring the
+ * Figma "Theme" variable collection where every mode resolves to a Primitive.
+ */
+export interface SemanticToken {
+  id: string;
+  name: string;
+  group: "surface" | "text" | "border" | "action" | "accent" | "status" | "data";
+  light: string;
+  dark: string;
+  usage: string;
+}
+
 export interface ComponentToken {
   id: string;
   name: string;
@@ -56,6 +70,8 @@ export interface BrandSystem {
   logoUrl?: string;
   figmaFileKey?: string;
   colors: ColorToken[];
+  /** Light/Dark semantic layer. Mirrors the Figma "Theme" collection. */
+  semantic?: SemanticToken[];
   typography: TypographyToken[];
   spacing: SpacingToken[];
   icons: IconToken[];
