@@ -49,7 +49,7 @@ export interface ElevationToken {
 export interface SemanticToken {
   id: string;
   name: string;
-  group: "surface" | "text" | "border" | "action" | "accent" | "status" | "data";
+  group: "surface" | "text" | "border" | "action" | "accent" | "status" | "diff" | "data";
   light: string;
   dark: string;
   usage: string;

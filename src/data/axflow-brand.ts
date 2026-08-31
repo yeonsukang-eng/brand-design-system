@@ -9,6 +9,7 @@ export const axflowBrand: BrandSystem = {
     { id: "n900", name: "N900", hex: "#1D1D1F", category: "primary" },
     { id: "n850", name: "N850", hex: "#2C2C2E", category: "primary" },
     { id: "n800", name: "N800", hex: "#3A3A3C", category: "primary" },
+    { id: "n750", name: "N750", hex: "#535355", category: "primary" },
     { id: "n700", name: "N700", hex: "#48484A", category: "primary" },
     { id: "n600", name: "N600", hex: "#636366", category: "primary" },
     { id: "n500", name: "N500", hex: "#8E8E93", category: "primary" },
@@ -30,22 +31,36 @@ export const axflowBrand: BrandSystem = {
 
     // Semantic — Status. The /100 tints are the Light-mode background,
     // the /900 tints are the Dark-mode background for the same status.
+    // The /700 and /300 steps are for *text on the tint*: the /600 step is a
+    // fill colour and fails 4.5:1 on its own tint (warning was 1.57). Each was
+    // derived by holding hue and saturation and lowering (Light) or raising
+    // (Dark) lightness until the tint contrast cleared 4.5.
     { id: "e600", name: "Error/600", hex: "#F04438", category: "semantic" },
     { id: "e100", name: "Error/100", hex: "#FEF3F2", category: "semantic" },
     { id: "e900", name: "Error/900", hex: "#3A1A18", category: "semantic" },
+    { id: "e700", name: "Error/700", hex: "#DA1E10", category: "semantic" },
+    { id: "e300", name: "Error/300", hex: "#F1564B", category: "semantic" },
     { id: "s600", name: "Success/600", hex: "#15B79E", category: "semantic" },
     { id: "s100", name: "Success/100", hex: "#E6FAF5", category: "semantic" },
     { id: "s900", name: "Success/900", hex: "#0C2E2A", category: "semantic" },
+    { id: "s700", name: "Success/700", hex: "#0E7C6B", category: "semantic" },
+    { id: "s300", name: "Success/300", hex: "#15B79E", category: "semantic" },
     { id: "w600", name: "Warning/600", hex: "#FAC515", category: "semantic" },
     { id: "w100", name: "Warning/100", hex: "#FEFDF0", category: "semantic" },
     { id: "w900", name: "Warning/900", hex: "#332A0A", category: "semantic" },
+    { id: "w700", name: "Warning/700", hex: "#917103", category: "semantic" },
+    { id: "w300", name: "Warning/300", hex: "#FAC515", category: "semantic" },
     { id: "i600", name: "Info/600", hex: "#444CE7", category: "semantic" },
     { id: "i100", name: "Info/100", hex: "#EEF4FF", category: "semantic" },
     { id: "i900", name: "Info/900", hex: "#1B1E3D", category: "semantic" },
+    { id: "i700", name: "Info/700", hex: "#444CE7", category: "semantic" },
+    { id: "i300", name: "Info/300", hex: "#767CED", category: "semantic" },
     // 제조 도메인은 심각도가 4단계(심각·경계·주의·정상)라 Warning과 별개로 Caution이 필요함
     { id: "c600", name: "Caution/600", hex: "#D9B80E", category: "semantic" },
     { id: "c100", name: "Caution/100", hex: "#FDF8E3", category: "semantic" },
     { id: "c900", name: "Caution/900", hex: "#332B08", category: "semantic" },
+    { id: "c700", name: "Caution/700", hex: "#836F08", category: "semantic" },
+    { id: "c300", name: "Caution/300", hex: "#D9B80E", category: "semantic" },
 
     // Data — categorical palette for avatars, graph nodes and entity labels.
     // Extracted from screens where these were previously hardcoded.
@@ -61,20 +76,25 @@ export const axflowBrand: BrandSystem = {
   semantic: [
     // Surface
     { id: "surface-page", name: "surface/page", group: "surface", light: "N50", dark: "N900", usage: "페이지 최하단 바탕. 코드의 `background`와 값이 일치" },
-    { id: "surface-base", name: "surface/base", group: "surface", light: "N0", dark: "N900", usage: "카드·패널의 기본 면. 코드의 `surface`와 값이 일치" },
+    { id: "surface-base", name: "surface/base", group: "surface", light: "N0", dark: "N850", usage: "카드·패널의 기본 면. 코드의 `surface`와 값이 일치. Dark는 surface/page(N900)와 같은 값이라 카드가 배경에서 떨어지지 않아 한 단계 올림" },
     { id: "surface-raised", name: "surface/raised", group: "surface", light: "N75", dark: "N600", usage: "한 단계 떠 있는 면 (칩·다이얼로그·팝오버). 코드의 `bg-subtle`" },
     { id: "surface-subtle", name: "surface/subtle", group: "surface", light: "N50", dark: "N800", usage: "카드 안의 옅은 블록·호버 행. Light에서는 surface/page와 값이 같음 (코드에서는 불필요)" },
-    { id: "surface-sunken", name: "surface/sunken", group: "surface", light: "N75", dark: "N850", usage: "입력 필드·움푹한 영역" },
+    { id: "surface-sunken", name: "surface/sunken", group: "surface", light: "N75", dark: "N900", usage: "입력 필드·움푹한 영역. surface/base가 N850으로 올라가며 비워진 자리를 받음" },
     { id: "surface-hover", name: "surface/hover", group: "surface", light: "N100", dark: "N800", usage: "투명 배경 요소의 hover" },
-    { id: "surface-pressed", name: "surface/pressed", group: "surface", light: "N200", dark: "N700", usage: "투명 배경 요소의 pressed" },
+    { id: "surface-pressed", name: "surface/pressed", group: "surface", light: "N300", dark: "N750", usage: "투명 배경 요소의 pressed. surface/disabled와 같은 값이라 눌림이 비활성처럼 보여서 분리함 (Dark용 N750 신설)" },
     { id: "surface-disabled", name: "surface/disabled", group: "surface", light: "N200", dark: "N700", usage: "비활성 요소의 채움. 어떤 배경 토큰과도 겹치지 않아야 함" },
     { id: "surface-input", name: "surface/input", group: "surface", light: "N0", dark: "N800", usage: "입력 필드 배경. Dark에서는 base보다 한 단계 밝아야 필드가 보임" },
     { id: "overlay-scrim", name: "overlay/scrim", group: "surface", light: "rgba(0,0,0,0.5)", dark: "rgba(0,0,0,0.6)", usage: "모달·시트 뒤 딤" },
     // Text
     { id: "text-primary", name: "text/primary", group: "text", light: "N900", dark: "N75", usage: "본문·제목" },
-    { id: "text-secondary", name: "text/secondary", group: "text", light: "N600", dark: "N300", usage: "보조 설명" },
-    { id: "text-tertiary", name: "text/tertiary", group: "text", light: "N500", dark: "N400", usage: "플레이스홀더·캡션" },
-    { id: "text-disabled", name: "text/disabled", group: "text", light: "N500", dark: "N500", usage: "비활성 라벨" },
+    // Light 척도를 한 칸씩 내렸음. tertiary(N500)가 어느 배경에서도 4.5를 못 넘고
+    // (3.26 / 3.10 / 2.80) disabled와 값까지 같아 캡션과 비활성이 구분되지 않았음.
+    // tertiary를 N600으로 올리니 secondary(N600)와 겹쳐 secondary도 N700으로 밀었음.
+    { id: "text-secondary", name: "text/secondary", group: "text", light: "N700", dark: "N300", usage: "보조 설명. Light 9.13 / 8.67 / 7.80" },
+    { id: "text-tertiary", name: "text/tertiary", group: "text", light: "N600", dark: "N400", usage: "플레이스홀더·캡션. Light 5.99 / 5.69 / 5.13 — AA 통과" },
+    // WCAG 1.4.3은 비활성 컨트롤을 대비 요구에서 면제함. 2.34를 지키려고 tertiary와
+    // 붙이는 것보다 확실히 벌리는 쪽이 화면에서 낫다고 판단.
+    { id: "text-disabled", name: "text/disabled", group: "text", light: "N400", dark: "N500", usage: "비활성 라벨. 대비 요구 면제 대상" },
     { id: "text-inverse", name: "text/inverse", group: "text", light: "N0", dark: "N900", usage: "반전 배경 위 텍스트" },
     { id: "text-on-accent", name: "text/on-accent", group: "text", light: "N0", dark: "N0", usage: "포인트 컬러 위 텍스트·체크마크·토글 노브. 두 모드 모두 흰색 고정" },
     // Border
@@ -85,6 +105,9 @@ export const axflowBrand: BrandSystem = {
     { id: "border-control", name: "border/control", group: "border", light: "N500", dark: "N400", usage: "입력 필드·셀렉트 테두리. WCAG 1.4.11(3:1) 통과값 — border/default보다 진함" },
     { id: "border-hover", name: "border/hover", group: "border", light: "N300", dark: "N600", usage: "테두리를 가진 요소의 hover (Chips 등)" },
     { id: "border-focus", name: "border/focus", group: "border", light: "Point/Green", dark: "Point/Green", usage: "키보드 포커스 링 (2px, inside). 브랜드 포인트 컬러" },
+    // 드롭다운이 열린 동안의 트리거 윤곽. 채움만으로는 같은 면 위에 놓였을 때 사라지므로
+    // (spire에서 Open이 surface/raised인데 툴바도 surface/raised라 대비 1.00) 선으로 표시함.
+    { id: "border-selected", name: "border/selected", group: "border", light: "N600", dark: "N400", usage: "열림·선택 상태의 윤곽선. 어떤 면 위에서도 3:1 이상" },
     // Action
     { id: "action-solid", name: "action/solid", group: "action", light: "N600", dark: "N75", usage: "Solid 버튼 배경" },
     { id: "action-solid-hover", name: "action/solid-hover", group: "action", light: "N700", dark: "N100", usage: "Solid 버튼 hover" },
@@ -109,6 +132,22 @@ export const axflowBrand: BrandSystem = {
     { id: "status-caution", name: "status/caution", group: "status", light: "Caution/600", dark: "Caution/600", usage: "주의 — 경고(warning)보다 한 단계 낮은 심각도" },
     { id: "status-caution-bg", name: "status/caution-bg", group: "status", light: "Caution/100", dark: "Caution/900", usage: "주의 배경" },
     { id: "status-neutral", name: "status/neutral", group: "status", light: "N500", dark: "N500", usage: "이상 · 판정 불가" },
+    // Status — 틴트 위 글자. status/*는 면·아이콘·테두리용이라 틴트 위에서 4.5를 못 넘음
+    // (warning 1.57 · success 2.33 · caution 1.82). 칩은 면·강조·글자 세 층으로 씀.
+    { id: "status-error-text", name: "status/error-text", group: "status", light: "Error/700", dark: "Error/300", usage: "오류 틴트 위 글자. 4.62 / 4.61" },
+    { id: "status-warning-text", name: "status/warning-text", group: "status", light: "Warning/700", dark: "Warning/300", usage: "경고 틴트 위 글자. 4.50 / 8.85" },
+    { id: "status-caution-text", name: "status/caution-text", group: "status", light: "Caution/700", dark: "Caution/300", usage: "주의 틴트 위 글자. 4.66 / 7.26" },
+    { id: "status-info-text", name: "status/info-text", group: "status", light: "Info/700", dark: "Info/300", usage: "안내 틴트 위 글자. 5.54 / 4.51" },
+    { id: "status-success-text", name: "status/success-text", group: "status", light: "Success/700", dark: "Success/300", usage: "성공 틴트 위 글자. 4.73 / 5.76" },
+    // Diff — 변경 표시는 상태 표시와 다른 축임. 값은 지금 status와 같지만 이름을 분리해서,
+    // 상태 팔레트를 조정할 때 diff 뷰가 딸려 흔들리지 않게 함. spire의 `status-danger`가
+    // status/warning 변경 후 옛 빨강으로 고립됐던 게 정확히 그 사례.
+    { id: "diff-added", name: "diff/added", group: "diff", light: "Success/600", dark: "Success/600", usage: "추가된 줄" },
+    { id: "diff-added-bg", name: "diff/added-bg", group: "diff", light: "Success/100", dark: "Success/900", usage: "추가된 줄 배경" },
+    { id: "diff-added-text", name: "diff/added-text", group: "diff", light: "Success/700", dark: "Success/300", usage: "추가된 줄 글자" },
+    { id: "diff-removed", name: "diff/removed", group: "diff", light: "Error/600", dark: "Error/600", usage: "삭제·변경된 줄" },
+    { id: "diff-removed-bg", name: "diff/removed-bg", group: "diff", light: "Error/100", dark: "Error/900", usage: "삭제·변경된 줄 배경" },
+    { id: "diff-removed-text", name: "diff/removed-text", group: "diff", light: "Error/700", dark: "Error/300", usage: "삭제·변경된 줄 글자" },
     // Data
     { id: "data-1", name: "data/1", group: "data", light: "Data/1", dark: "Data/1", usage: "카테고리 색 1" },
     { id: "data-2", name: "data/2", group: "data", light: "Data/2", dark: "Data/2", usage: "카테고리 색 2" },

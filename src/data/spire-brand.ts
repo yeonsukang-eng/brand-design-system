@@ -47,6 +47,14 @@ export const spireBrand: BrandSystem = {
     { id: "s-blue-100", name: "system/blue-100", hex: "#E1EEFF", category: "semantic" },
     { id: "s-green", name: "system/green", hex: "#00BA16", category: "semantic" },
     { id: "s-green-100", name: "system/green-100", hex: "#E0F7E3", category: "semantic" },
+    // -700은 *틴트 위 글자*용. 원색(-없음)은 면·아이콘용이라 자기 틴트 위에서
+    // 4.5를 못 넘음 (caution 1.44 · warning 2.06 · success 2.31). 색상·채도를
+    // 유지한 채 명도만 낮춰 4.5를 막 넘는 값으로 잡았음.
+    { id: "s-red-700", name: "system/red-700", hex: "#D30000", category: "semantic" },
+    { id: "o-warning-700", name: "orange/warning-700", hex: "#A35800", category: "semantic" },
+    { id: "s-yellow-700", name: "system/yellow-700", hex: "#8E6B00", category: "semantic" },
+    { id: "s-blue-700", name: "system/blue-700", hex: "#0066DB", category: "semantic" },
+    { id: "s-green-700", name: "system/green-700", hex: "#007D0F", category: "semantic" },
   ],
   // Semantic — axflow와 **동일한 토큰 이름**을 쓴다. 값만 브랜드별로 다르다.
   // spire는 단일 다크 테마라 light/dark가 같은 값을 가리킨다.
@@ -81,10 +89,19 @@ export const spireBrand: BrandSystem = {
     { id: "border-hover", name: "border/hover", group: "border", light: "neutral/494949", dark: "neutral/494949", usage: "테두리 요소의 hover" },
     { id: "border-disabled", name: "border/disabled", group: "border", light: "neutral/AEAEB2", dark: "neutral/AEAEB2", usage: "비활성 테두리. 비활성 채움 위 3.12 · 페이지 위 5.14" },
     { id: "border-focus", name: "border/focus", group: "border", light: "orange/point", dark: "orange/point", usage: "포커스 링 (2px inside). 브랜드 포인트 컬러" },
+    // Open 상태가 surface/raised로 칠해져 있었는데 그 버튼이 놓이는 툴바도
+    // surface/raised라 대비 1.00이었음. 버튼은 여러 면 위에 놓이므로 채움색만으로는
+    // 어떤 값을 골라도 언젠가 겹침 — 열림·선택은 윤곽선으로 표시함.
+    { id: "border-selected", name: "border/selected", group: "border", light: "neutral/AEAEB2", dark: "neutral/AEAEB2", usage: "열림·선택 상태의 윤곽선. 어떤 면 위에서도 3:1 이상" },
     // Action
     { id: "action-primary", name: "action/primary", group: "action", light: "orange/point", dark: "orange/point", usage: "주 액션" },
     { id: "action-primary-hover", name: "action/primary-hover", group: "action", light: "orange/point-hover", dark: "orange/point-hover", usage: "주 액션 hover" },
     { id: "action-solid", name: "action/solid", group: "action", light: "neutral/636366", dark: "neutral/636366", usage: "선택 컨트롤 채움" },
+    // 다크 UI는 보통 상호작용에서 밝아지지만 여기는 예외임. action/solid(#636366)가
+    // 배경(#3A3A3A)보다 이미 밝은 회색이라, 밝히면 F3F3F3 라벨 대비가 5.40 → 2.94로
+    // AA를 벗어남. 어둡게 가면 6.22 / 8.11로 오히려 올라가고 배경보다는 여전히 밝음.
+    { id: "action-solid-hover", name: "action/solid-hover", group: "action", light: "neutral/5A5A5A", dark: "neutral/5A5A5A", usage: "Solid 버튼 hover. 라벨 대비 6.22" },
+    { id: "action-solid-pressed", name: "action/solid-pressed", group: "action", light: "neutral/494949", dark: "neutral/494949", usage: "Solid 버튼 pressed. 라벨 대비 8.11" },
     { id: "action-solid-text", name: "action/solid-text", group: "action", light: "neutral/F3F3F3", dark: "neutral/F3F3F3", usage: "선택 컨트롤 글자" },
     // Accent
     { id: "accent-point", name: "accent/point", group: "accent", light: "orange/point", dark: "orange/point", usage: "브랜드 포인트" },
@@ -101,6 +118,21 @@ export const spireBrand: BrandSystem = {
     { id: "status-success", name: "status/success", group: "status", light: "system/green", dark: "system/green", usage: "정상" },
     { id: "status-success-bg", name: "status/success-bg", group: "status", light: "system/green-100", dark: "system/green-100", usage: "정상 배경" },
     { id: "status-neutral", name: "status/neutral", group: "status", light: "neutral/DADADA", dark: "neutral/DADADA", usage: "이상·판정 불가" },
+    // Status — 틴트 위 글자
+    { id: "status-error-text", name: "status/error-text", group: "status", light: "system/red-700", dark: "system/red-700", usage: "심각 틴트 위 글자. 4.65 (기존 4.13)" },
+    { id: "status-warning-text", name: "status/warning-text", group: "status", light: "orange/warning-700", dark: "orange/warning-700", usage: "경계 틴트 위 글자. 4.62 (기존 2.06)" },
+    { id: "status-caution-text", name: "status/caution-text", group: "status", light: "system/yellow-700", dark: "system/yellow-700", usage: "주의 틴트 위 글자. 4.65 (기존 1.44)" },
+    { id: "status-info-text", name: "status/info-text", group: "status", light: "system/blue-700", dark: "system/blue-700", usage: "관심 틴트 위 글자. 4.54 (기존 3.52)" },
+    { id: "status-success-text", name: "status/success-text", group: "status", light: "system/green-700", dark: "system/green-700", usage: "정상 틴트 위 글자. 4.73 (기존 2.31)" },
+    // Diff — 코드의 `--color-status-danger` 6곳 중 3곳이 diff 뷰의 변경 표시였음.
+    // 변경 표시는 상태 표시와 다른 축이라 이름을 분리함. 값은 지금 status와 같으니
+    // 화면 변화 없이 이름만 옮기면 됨. 오류인 나머지 3곳은 status/error로 통합.
+    { id: "diff-added", name: "diff/added", group: "diff", light: "system/green", dark: "system/green", usage: "추가된 줄" },
+    { id: "diff-added-bg", name: "diff/added-bg", group: "diff", light: "system/green-100", dark: "system/green-100", usage: "추가된 줄 배경" },
+    { id: "diff-added-text", name: "diff/added-text", group: "diff", light: "system/green-700", dark: "system/green-700", usage: "추가된 줄 글자" },
+    { id: "diff-removed", name: "diff/removed", group: "diff", light: "system/red", dark: "system/red", usage: "삭제·변경된 줄" },
+    { id: "diff-removed-bg", name: "diff/removed-bg", group: "diff", light: "system/red-100", dark: "system/red-100", usage: "삭제·변경된 줄 배경" },
+    { id: "diff-removed-text", name: "diff/removed-text", group: "diff", light: "system/red-700", dark: "system/red-700", usage: "삭제·변경된 줄 글자" },
   ],
   // Typography / Icons / Components share axflow's structure (Pretendard).
   typography: axflowBrand.typography.map((t) => ({ ...t })),
